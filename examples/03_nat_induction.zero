@@ -1,0 +1,18 @@
+// ============================================================
+// 例3: 自然数の足し算と数学的帰納法 (ドミノ倒し!)
+// ============================================================
+
+// 計算だけで一瞬: 2 + 3 = 5
+theorem two_plus_three : Equal(Nat, add(2, 3), 5) =
+  refl(Nat, 5)
+
+// 左からの 0: add(0, n) = n は定義上そのまま n に簡約されるので refl 一発！
+theorem add_zero_left(n: Nat) : Equal(Nat, add(0, n), n) =
+  refl(Nat, n)
+
+// 右からの 0: add(n, 0) = n は n を分解する「数学的帰納法」が必要！
+theorem add_zero_right(n: Nat) : Equal(Nat, add(n, 0), n) =
+  induct n {
+    case zero => refl(Nat, 0)
+    case succ(k, ih) => cong(Nat, Nat, succ, add(k, 0), k, ih)
+  }

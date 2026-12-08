@@ -1,0 +1,35 @@
+// ============================================================
+// 例4: BOSS 戦 — 自然数の足し算の交換法則 (a + b = b + a)
+// Lean 4 の Natural Number Game のハイライトを自作 TypeScript CIC で完全証明！
+// ============================================================
+
+// 補題1: n + 0 = n
+theorem add_zero_right(n: Nat) : Equal(Nat, add(n, 0), n) =
+  induct n {
+    case zero => refl(Nat, 0)
+    case succ(k, ih) => cong(Nat, Nat, succ, add(k, 0), k, ih)
+  }
+
+// 補題2: a + succ(b) = succ(a + b)
+theorem add_succ_right(a: Nat, b: Nat) : Equal(Nat, add(a, succ(b)), succ(add(a, b))) =
+  induct a {
+    case zero => refl(Nat, succ(b))
+    case succ(k, ih) =>
+      cong(Nat, Nat, succ, add(k, succ(b)), succ(add(k, b)), ih)
+  }
+
+// ★ メイン定理: すべての自然数 a, b について a + b = b + a !!
+theorem add_comm(a: Nat, b: Nat) : Equal(Nat, add(a, b), add(b, a)) =
+  induct a {
+    case zero =>
+      sym(Nat, add(b, 0), b, add_zero_right(b))
+    case succ(k, ih) =>
+      trans(
+        Nat,
+        succ(add(k, b)),
+        succ(add(b, k)),
+        add(b, succ(k)),
+        cong(Nat, Nat, succ, add(k, b), add(b, k), ih),
+        sym(Nat, add(b, succ(k)), succ(add(b, k)), add_succ_right(b, k))
+      )
+  }

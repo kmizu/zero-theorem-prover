@@ -1,0 +1,31 @@
+// ============================================================
+// 例2: Bool の性質と「型を計算する」依存型！
+// ============================================================
+
+// 計算だけで証明できる: not(not(true)) = true
+theorem not_not_true : Equal(Bool, not(not(true)), true) =
+  refl(Bool, true)
+
+// すべての Bool b について、not(not(b)) = b（場合分けで完全証明！）
+theorem not_not_all(b: Bool) : Equal(Bool, not(not(b)), b) =
+  induct b {
+    case true => refl(Bool, true)
+    case false => refl(Bool, false)
+  }
+
+// ★ 依存型の魔法：値 (true / false) に応じて「別の型」を返す関数！
+def NatOrBool(b: Bool) : Type =
+  match b {
+    case true => Nat
+    case false => Bool
+  }
+
+// true のときは数値 42、false のときは true を返す依存関数！
+def magic_value(b: Bool) : NatOrBool(b) =
+  induct b {
+    case true => 42
+    case false => true
+  }
+
+eval magic_value(true)
+eval magic_value(false)

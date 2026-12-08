@@ -1,0 +1,28 @@
+// ============================================================
+// 例1: 命題論理とカリー＝ハワード同型対応
+// 「関数が型チェックに通る ＝ 論理の定理が証明できた！」
+// ============================================================
+
+// すべての型 A について、A ならば A
+theorem id_proof(A: Type, x: A) : A = x
+
+// 三段論法 (A -> B) かつ (B -> C) ならば (A -> C)
+theorem syllogism(A: Type, B: Type, C: Type, f: A -> B, g: B -> C, x: A) : C =
+  g(f(x))
+
+// 「A かつ B」ならば「B かつ A」(タプルの中身を入れ替えるだけ！)
+theorem and_comm(A: Type, B: Type, p: And(A, B)) : And(B, A) =
+  match p {
+    case pair(a, b) => pair(B, A, b, a)
+  }
+
+// 「A または B」ならば「B または A」
+theorem or_comm(A: Type, B: Type, e: Or(A, B)) : Or(B, A) =
+  match e {
+    case inl(a) => inr(B, A, a)
+    case inr(b) => inl(B, A, b)
+  }
+
+// 爆発律: 矛盾 (False) からは何でも証明できる！
+theorem ex_falso(A: Type, boom: False) : A =
+  match boom {}
