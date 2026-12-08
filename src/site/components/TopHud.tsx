@@ -22,10 +22,10 @@ export function TopHud({ progress, onToggleSound, onOpenBadges }: TopHudProps) {
         <div className="hud-logo">∀</div>
         <div>
           <div className="hud-title">
-            Zero Theorem Prover
+            ゼロから学ぶ定理証明支援系の仕組み
             <span className="tag tag-violet">CoC / CIC in TypeScript</span>
           </div>
-          <div className="hud-subtitle">雰囲気TypeScript勢のためのドパミン型システム道場</div>
+          <div className="hud-subtitle">Zero Theorem Prover — 雰囲気TypeScript勢のためのドパミン型システム道場</div>
         </div>
       </div>
 

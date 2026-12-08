@@ -1,4 +1,6 @@
-# ⚡ Zero Theorem Prover
+# ⚡ ゼロから学ぶ定理証明支援系の仕組み (Zero Theorem Prover)
+
+**公開サイト**: https://kmizu.github.io/zero-theorem-prover/
 
 **雰囲気 TypeScript 勢でもゼロからわかる！**
 Lean 4 / Rocq (Coq) を支える型システム (**CoC / CIC: Calculus of Inductive Constructions**) を、**普通のプログラマーに優しい言葉と TypeScript** で Step by Step に実装し、ブラウザ上でそのまま定理証明クエスト＆BOSS戦 (`a + b = b + a`) が遊べる入門サイト＋定理証明系本体です。
